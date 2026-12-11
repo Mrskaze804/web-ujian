@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Ujian Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Layar Identitas -->
+    <div id="identity-screen" class="screen active">
+        <div class="card">
+            <h1 id="exam-title-display">Ujian Online</h1>
+            <p>Silakan isi data diri Anda sebelum memulai ujian.</p>
+            <form id="identity-form">
+                <input type="text" id="nama" placeholder="Nama Lengkap" required>
+                <input type="text" id="kelas" placeholder="Kelas (contoh: VI)" required>
+                <input type="text" id="nomorAbsen" placeholder="Nomor Absen / ID Siswa" required>
+                <button type="submit" id="start-btn">Mulai Ujian</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Layar Ujian -->
+    <div id="exam-screen" class="screen">
+        <header class="exam-header">
+            <div class="timer" id="timer">90:00</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="nav-info">Soal <span id="current-q">1</span> dari <span id="total-q">0</span></div>
+        </header>
+
+        <main class="exam-body">
+            <div class="question-card">
+                <h2 id="question-text">Pertanyaan akan muncul di sini</h2>
+                <div id="options-container" class="options"></div>
+            </div>
+        </main>
+
+        <footer class="exam-footer">
+            <button id="prev-btn" class="btn-nav" disabled>Sebelumnya</button>
+            <div class="indicators" id="indicators"></div>
+            <button id="next-btn" class="btn-nav">Berikutnya</button>
+            <button id="submit-btn" class="btn-submit">Kumpulkan</button>
+        </footer>
+    </div>
+
+    <!-- Layar Hasil -->
+    <div id="result-screen" class="screen">
+        <div class="card">
+            <h1 id="result-title">Memproses...</h1>
+            <p id="result-message">Mohon tunggu, jawaban Anda sedang dikirim.</p>
+            <div id="score-display" style="display:none;">
+                <h2>Skor Anda: <span id="final-score">0</span></h2>
+                <p>Jawaban Benar: <span id="correct-ans">0</span> dari <span id="total-ans">0</span></p>
+            </div>
+            <div id="fallback-download" style="display:none;">
+                <p>Pengiriman otomatis gagal. Silakan unduh hasil Anda secara manual dan kirimkan ke guru.</p>
+                <a id="download-csv" class="btn-submit" download="hasil_ujian.csv">Unduh CSV</a>
+            </div>
+            <div id="violations-display" style="display:none;">
+                <p class="warning-text">Catatan: Anda terdeteksi melakukan <span id="violation-count">0</span> pelanggaran (pindah tab/window).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Peringatan Anti-Cheat -->
+    <div id="warning-modal" class="modal">
+        <div class="modal-content">
+            <h2>⚠️ Peringatan!</h2>
+            <p>Anda terdeteksi meninggalkan halaman ujian. Tindakan ini dicatat sebagai pelanggaran.</p>
+            <button id="close-warning">Kembali ke Ujian</button>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

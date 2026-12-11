@@ -1,0 +1,17 @@
+[
+    {
+        "id": "q1",
+        "question": "Berapakah hasil dari 15 + 25?",
+        "options": ["A. 30", "B. 35", "C. 40", "D. 45"]
+    },
+    {
+        "id": "q2",
+        "question": "Jika x + 5 = 12, berapakah nilai x?",
+        "options": ["A. 5", "B. 6", "C. 7", "D. 8"]
+    },
+    {
+        "id": "q3",
+        "question": "Berapakah luas persegi dengan sisi 9 cm?",
+        "options": ["A. 72 cm²", "B. 81 cm²", "C. 90 cm²", "D. 100 cm²"]
+    }
+]
